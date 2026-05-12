@@ -1,0 +1,47 @@
+{
+  "model": "UnetPlusPlus",
+  "encoder": "timm-efficientnet-b4",
+  "encoder_weights": "imagenet",
+
+  "image_size": 384,
+
+  "batch_size": 4,
+
+  "epochs": 15,
+
+  "learning_rate": 0.0001,
+
+  "optimizer": "AdamW",
+
+  "scheduler": "CosineAnnealingLR",
+
+  "loss_function": "0.4 BCE + 0.4 Dice + 0.2 Focal",
+
+  "threshold": 0.60,
+
+  "augmentations": [
+    "HorizontalFlip",
+    "VerticalFlip",
+    "RandomRotate90",
+    "ShiftScaleRotate"
+  ],
+
+  "train_filtering": "Removed empty masks only from training split",
+
+  "input_channels": 6,
+
+  "classes": 1,
+
+  "task": "Binary Change Detection",
+
+  "label_mapping": {
+    "0": "No Change",
+    "1": "No Change",
+    "2": "Change",
+    "3": "Change"
+  },
+
+  "device": "CUDA",
+
+  "dataset": "GalaxEye EO-SAR Change Detection Dataset"
+}
